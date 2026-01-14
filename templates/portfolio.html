@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery Page</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles_portfolio.css') }}">
+</head>
+<body>
+   
+    <div class="header">
+        <a href="/" class="home-link">Grimlya</a>
+        <div class="title">Portfolio</div>
+    </div>
+
+    <div class="gallery">
+        <div class="assets-row">
+            <div class="asset listing_image asset-loaded">
+                <a class="item-link" href="/realstate">
+                    <div class="image-wrap">
+                        <img src="{{ url_for('static', filename='images/portfolio/image_realstate.jpg') }}" alt="Realstate Image">
+                        <div class="overlay"></div>
+                        <div class="overlay-text">Realstate</div>
+                    </div>
+                </a>
+            </div>
+            <div class="asset listing_image asset-loaded">
+                <a class="item-link" href="/events">
+                    <div class="image-wrap">
+                        <img src="{{ url_for('static', filename='images/portfolio/image_events.jpg') }}" alt="Events">
+                        <div class="overlay"></div>
+                        <div class="overlay-text">Events</div>
+                    </div>
+                </a>
+            </div>
+            <div class="asset listing_image asset-loaded">
+                <a class="item-link" href="/automotive">
+                    <div class="image-wrap">
+                        <img src="{{ url_for('static', filename='images/portfolio/image_automotive.jpg') }}" alt="Automotive">
+                        <div class="overlay"></div>
+                        <div class="overlay-text">Automotive</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    
+        <!-- Back to top button -->
+        
+        <script src="{{ url_for('static', filename='js/script_portfolio.js') }}"></script>
+</body>
+</html>

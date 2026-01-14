@@ -1,0 +1,148 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+header {
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 20px 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    margin: 0 auto;
+    color: white;
+}
+
+nav .logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+nav h1 {
+    font-size: 24px;
+    margin: 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Две колонки */
+    gap: 10px; /* Отступы между элементами */
+    width: 100%; /* Занимает всю ширину экрана */
+    padding: 10px; /* Внутренние отступы */
+    box-sizing: border-box; /* Включает отступы и границы в общую ширину */
+    margin-top: 100px;
+}
+
+.item {
+    overflow: hidden; /* Скрыть переполнение */
+    position: relative; /* Установить позицию для дочерних элементов */
+    border-radius: 10px; /* Закругленные края для изображений */
+}
+
+.item img {
+    width: 100%; /* Ширина изображения 100% от родительского элемента */
+    height: 100%; /* Высота 100%, чтобы заполнить контейнер */
+    display: block; /* Блоковый элемент для устранения отступов */
+    object-fit: cover; /* Обрезать изображение с сохранением пропорций */
+    cursor: zoom-in; /* Меняем курсор на лупу */
+}
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.5s forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-viewport {
+    opacity: 0; /* Скрываем элемент изначально */
+    transform: translateY(20px); /* Сдвигаем вниз */
+    transition: opacity 0.5s ease, transform 0.5s ease; /* Плавный переход */
+}
+
+.fade-in-viewport.visible {
+    opacity: 1; /* Показываем элемент */
+    transform: translateY(0); /* Возвращаем на место */
+}
+
+img {
+    display: block; /* Убедитесь, что изображения не имеют лишних отступов */
+    width: 100%; /* Изображения адаптивны */
+    height: auto;
+}
+
+/* Стили для увеличенного изображения */
+#overlay {
+    display: none; /* Скрываем по умолчанию */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.9);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+#overlay img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+}
+
+.arrow {
+    position: absolute; /* Позиционируем стрелки */
+    top: 50%; /* По центру по вертикали */
+    transform: translateY(-50%); /* Центрируем по вертикали */
+    font-size: 2em; /* Размер стрелок */
+    color: rgb(0, 0, 0); /* Цвет стрелок */
+    border: none; /* Убираем рамку */
+    cursor: pointer; /* Указатель курсора */
+    padding: 10px; /* Отступы вокруг стрелок */
+    z-index: 1001; /* Над другими элементами */
+}
+
+.left-arrow {
+    left: 10px; /* Положение левой стрелки */
+}
+
+.right-arrow {
+    right: 10px; /* Положение правой стрелки */
+}
+
+.arrow:hover {
+    cursor: pointer; /* Укажите путь к вашей иконке ручки */
+}
+
+.close-button {
+    position: absolute;
+    top: 20px; /* Отступ от верхнего края */
+    right: 20px; /* Отступ от правого края */
+    color: rgb(0, 0, 0);
+    font-size: 2em;
+    cursor: pointer;
+    z-index: 1001; /* Убедитесь, что кнопка над другими элементами */
+    transition: color 0.3s; /* Плавный переход для цвета */
+}
+
+.close-button:hover {
+    color: rgba(255, 255, 255, 0.7); /* Уменьшение яркости при наведении */
+}

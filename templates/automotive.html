@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{url_for('static', filename='css/styles_gallery.css') }}">
+    <title>Realstate</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/masonry/4.2.2/masonry.pkgd.min.js"></script>
+    <script src="https://unpkg.com/imagesloaded@4/imagesloaded.pkgd.min.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">GRIMLYA</a>
+            <h1 id="header-title">Automotive</h1>   
+        </nav>
+    </header>
+
+    <div class="masonry">
+        <div class="grid-sizer"></div>
+        <div class="gutter-sizer"></div>
+        {% for image in images %}
+            {% set base_filename = image['filename'].rsplit('.', 1)[0] %}
+            <figure class="masonry-item fade-in-viewport">
+                <img class="clickable-image" 
+                     data-src="{{ url_for('static',filename='images/automotive/photo/' + base_filename)}}"
+                     src="{{ url_for('static', filename='images/automotive/photo/' + base_filename + '_2500w.jpg') }}"
+                     srcset="{{ url_for('static', filename='images/automotive/photo/' + base_filename + '_100w.jpg') }} 100w, 
+                             {{ url_for('static', filename='images/automotive/photo/' + base_filename + '_300w.jpg') }} 300w, 
+                             {{ url_for('static', filename='images/automotive/photo/' + base_filename + '_500w.jpg') }} 500w, 
+                             {{ url_for('static', filename='images/automotive/photo/' + base_filename + '_750w.jpg') }} 750w, 
+                             {{ url_for('static', filename='images/automotive/photo/' + base_filename + '_1000w.jpg') }} 1000w, 
+                             {{ url_for('static', filename='images/automotive/photo/' + base_filename + '_1500w.jpg') }} 1500w, 
+                             {{ url_for('static', filename='images/automotive/photo/' + base_filename + '_2500w.jpg') }} 2500w"
+                     sizes="(max-width: 100px) 100w, 
+                            (max-width: 300px) 300w, 
+                            (max-width: 500px) 500w, 
+                            (max-width: 750px) 750w, 
+                            (max-width: 1000px) 1000w, 
+                            (max-width: 1500px) 1500w, 
+                            2500w"
+                            width="{{ image.width }}"
+                            height="{{ image.height }}"
+                            loading="lazy"       
+                            class="lazy-load"     >
+            </figure>
+        {% endfor %}
+    </div>
+
+    <div id="overlay">
+        <img id="large-image" src="" alt="Zoomed Image">
+        <button class="arrow left-arrow" onclick="changeImage(-1)">&lt;</button>
+        <button class="arrow right-arrow" onclick="changeImage(1)">&gt;</button>
+        <span class="close-button" onclick="closeOverlay()">&times;</span>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script-gallery.js') }}"></script>
+</body>
+</html>

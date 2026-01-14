@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Overlay Transition</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header class="menu">
+        <div class="container">
+            <a href="/" class="logo">GRIMLYA</a>
+            <nav class="desktop-menu">
+                <div class="dropdown">
+                    <a href="/Portfolio" class="portfolio-link">Portfolio</a>
+                    <div class="header-nav-folder-content">
+                        <div class="header-nav-folder-item">
+                            <a href="/automotive">
+                                <span class="header-nav-folder-item-content">Automotive</span>
+                            </a>
+                        </div>
+                        <div class="header-nav-folder-item">
+                            <a href="/events">
+                                <span class="header-nav-folder-item-content">Events</span>
+                            </a>
+                        </div>
+                        <div class="header-nav-folder-item">
+                            <a href="/realstate">
+                                <span class="header-nav-folder-item-content">Realstate</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <a href="/contacts#about-me">About</a>
+                <a href="/contacts#contact">Contact</a>
+                <a href="https://www.instagram.com/grimlyagrig" target="_blank">Instagram</a>
+                
+            </nav>
+            <div class="hamburger-menu">
+                <div class="hamburger-icon">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <div class="close-icon" id="close-icon" style="display: none;">
+                    &#10005; <!-- Символ крестика -->
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="mobile-menu">
+        <div class="mobile-menu-content">
+            <a href="/Portfolio">Portfolio</a>
+            <a href="/contacts#about-me">About</a>
+            <a href="/contacts#contact">Contact</a>
+            <a href="https://www.instagram.com/grimlyagrig" target="_blank">Instagram</a>
+        </div>
+        </div>
+        </div>
+    </header>
+    <div class="slideshow-container">
+        <div class="mySlides fade">
+            <img src="{{ url_for('static', filename='images/main/image1.jpg') }}" class="full-screen">
+        </div>
+        <div class="mySlides fade">
+            <img src="{{ url_for('static', filename='images/main/image2.jpg') }}" class="full-screen">
+        </div>
+        <div class="mySlides fade">
+            <img src="{{ url_for('static', filename='images/main/image3.jpg') }}" class="full-screen">
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

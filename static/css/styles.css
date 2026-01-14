@@ -1,0 +1,188 @@
+* { box-sizing: border-box; }
+
+body, html {
+    height: 100%;
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: black;
+}
+
+.menu {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(125, 12, 12, 0.522);
+    padding: 25px 0;
+    z-index: 1000;
+    
+    
+}
+
+.menu .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    margin: 0 auto;
+    
+}
+
+.menu .logo {
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+    font-size: 33px;
+    font-weight: bold;
+    opacity: 1;
+    
+}
+
+.menu nav {
+    display: flex;
+    gap: 20px;
+    opacity: 1;
+}
+
+.menu nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 22px;
+    opacity: 1;
+}
+
+.menu nav a:hover {
+    color: rgba(255, 255, 255, 0.7); /* Затемнение текста при наведении */
+    
+   
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.header-nav-folder-content {
+    display: none;
+    position: absolute;
+    background-color: rgba(125, 12, 12, 0.522); /* Полупрозрачный черный фон */
+    top: 40px; /* Отступ от верхнего меню */
+    left: 0;
+    padding: 10px;
+    border-radius: 5px;
+    min-width: 150px;
+}
+
+.header-nav-folder-content .header-nav-folder-item {
+    margin-bottom: 10px;
+}
+
+.header-nav-folder-content .header-nav-folder-item:last-child {
+    margin-bottom: 0;
+}
+
+.header-nav-folder-content .header-nav-folder-item a {
+    color: white;
+    text-decoration: none;
+}
+
+.header-nav-folder-content .header-nav-folder-item a:hover {
+    color: rgba(255, 255, 255, 0.7); /* Затемнение текста при наведении */
+}
+
+
+.dropdown:hover .header-nav-folder-content,
+.header-nav-folder-content:hover {
+    display: block;
+}
+.show {
+    display: block;
+}
+.slideshow-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    overflow: hidden;
+}
+
+
+.mySlides {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 2s;
+}
+
+.mySlides img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.full-screen {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.hamburger-menu {
+    display: none; /* Скрыто на десктопе */
+    cursor: pointer;
+}
+
+.hamburger-icon {
+    width: 30px;
+    height: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.hamburger-icon span {
+    display: block;
+    height: 4px;
+    background-color: white;
+    border-radius: 2px;
+}
+
+.mobile-menu {
+    display: none; /* Скрыто по умолчанию */
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(125, 12, 12, 1);
+    z-index: 999;
+    flex-direction: column;
+    align-items: center; /* Выравнивание по центру */
+    justify-content: center;
+    text-align: center;
+}
+
+.mobile-menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 24px;
+    margin: 10px 0;
+    display: block;
+    width: fit-content; /* Ширина под контент */
+    text-align: center; /* Центрирование текста */
+}
+.close-icon {
+    font-size: 24px;
+    color: white;
+}
+@media (max-width: 768px) {
+    .menu nav a {
+        display: none; /* Скрываем десктопное меню на мобильных устройствах */
+    }
+
+    .hamburger-menu {
+        display: flex; /* Показываем гамбургер-меню на мобильных устройствах */
+    }
+
+    .mobile-menu.show {
+        display: flex;
+    }
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grimlya Photography</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles_contact.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">GRIMLYA</a>
+            <h1 id="header-title">About Me</h1>
+        </nav>
+    </header>
+
+    <div class="parallax parallax1" id="about-me">
+        <div class="mask"></div>
+        <div class="parallax-content">
+            <h1>About Me</h1>
+            <p>Hello! I'm Grimlya, a professional photographer based in Chicago.<br><br> 
+               I specialize in capturing the beauty of the world through still life photography, with a particular focus on cars and events.<br><br>  
+               Whether it's a stunning classic car or a vibrant festival, I aim to capture the essence and emotion of every moment.<br><br> 
+               I also have a keen eye for detail, which is why I love photographing intricate objects and creating visually compelling compositions.<br><br>  
+               Browse through my gallery to explore my portfolio and get in touch for collaboration or bookings.<br><br>  
+               Let's create unforgettable memories together!</p>
+        </div>
+    </div>
+
+    <section class="content">
+        <h2>What I Offer:</h2>
+        <ul>
+            <li><strong>Car Photography:</strong> Capturing the beauty and detail of classic and modern cars.</li>
+            <li><strong>Event Photography:</strong> Documenting the essence and emotion of vibrant festivals and events.</li>
+            <li><strong>Still Life Photography:</strong> Creating visually compelling compositions of intricate objects.</li>
+        </ul>
+        
+        <h2>Why Choose Me:</h2>
+        <ul>
+            <li><strong>Keen Eye for Detail:</strong> Ensuring every shot is meticulously crafted.</li>
+            <li><strong>Professional Experience:</strong> Years of experience in capturing stunning visuals.</li>
+            <li><strong>Personalized Service:</strong> Tailoring each session to meet your unique needs.</li>
+        </ul>
+
+        <h2>Get in Touch:</h2>
+        <ul>
+            <li><strong>Portfolio:</strong> Browse through my gallery to explore my work.</li>
+            <li><strong>Bookings and Collaborations:</strong> Contact me to create unforgettable memories together!</li>
+        </ul>
+    </section>
+
+    <div class="parallax parallax2" id="contact">
+        <div class="mask"></div>
+        <div class="parallax-content">
+            <h1>Contact</h1>
+            <form class="contact-form" action="/" method="post">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+                
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+                
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+                
+                <button type="submit">Send</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script-contact.js') }}"></script>
+</body>
+</html>
