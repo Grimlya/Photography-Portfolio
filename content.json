@@ -1,0 +1,27 @@
+{
+  "_help": "Услуги и отзывы сайта. price — любой текст (например \"from $150\"); пусто — кнопка «Request a quote». Отзывы: только настоящие, с разрешения клиента; пустой список — блок скрыт.",
+  "services": [
+    {
+      "id": "automotive",
+      "title": "Automotive",
+      "text": "Capturing the beauty and detail of classic and modern cars.",
+      "image": "images/portfolio/image_automotive.jpg",
+      "price": ""
+    },
+    {
+      "id": "events",
+      "title": "Events",
+      "text": "Documenting the essence and emotion of vibrant festivals and events.",
+      "image": "images/portfolio/image_events.jpg",
+      "price": ""
+    },
+    {
+      "id": "realstate",
+      "title": "Real Estate",
+      "text": "Bright, true-to-life photos of homes and interiors for listings.",
+      "image": "images/portfolio/image_realstate.jpg",
+      "price": ""
+    }
+  ],
+  "reviews": []
+}

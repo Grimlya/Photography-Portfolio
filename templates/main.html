@@ -1,10 +1,16 @@
+{% from "_picture.html" import picture with context %}
+{% from "_meta.html" import meta with context %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Image Overlay Transition</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <title>Grimlya Photography — automotive, events &amp; real estate</title>
+{{ meta("Grimlya Photography — automotive, events & real estate", "Automotive, event and real estate photography by Grimlya. Portfolio and booking.") }}
+    {% if slides %}{% set first = photo(slides[0]) %}
+    <link rel="preload" as="image" {% if first.webp %}type="image/webp" imagesrcset="{{ first.webp }}"{% else %}imagesrcset="{{ first.jpg }}"{% endif %} imagesizes="max(100vw, 150vh)" fetchpriority="high">
+    {% endif %}
+    <link rel="stylesheet" href="{{ asset('css/styles.css') }}">
 </head>
 <body>
     <header class="menu">
@@ -14,62 +20,41 @@
                 <div class="dropdown">
                     <a href="/Portfolio" class="portfolio-link">Portfolio</a>
                     <div class="header-nav-folder-content">
-                        <div class="header-nav-folder-item">
-                            <a href="/automotive">
-                                <span class="header-nav-folder-item-content">Automotive</span>
-                            </a>
-                        </div>
-                        <div class="header-nav-folder-item">
-                            <a href="/events">
-                                <span class="header-nav-folder-item-content">Events</span>
-                            </a>
-                        </div>
-                        <div class="header-nav-folder-item">
-                            <a href="/realstate">
-                                <span class="header-nav-folder-item-content">Realstate</span>
-                            </a>
-                        </div>
+                        <div class="header-nav-folder-item"><a href="/automotive"><span class="header-nav-folder-item-content">Automotive</span></a></div>
+                        <div class="header-nav-folder-item"><a href="/events"><span class="header-nav-folder-item-content">Events</span></a></div>
+                        <div class="header-nav-folder-item"><a href="/realstate"><span class="header-nav-folder-item-content">Real Estate</span></a></div>
                     </div>
                 </div>
+                {% if has_services %}<a href="/services">Services</a>{% endif %}
                 <a href="/contacts#about-me">About</a>
                 <a href="/contacts#contact">Contact</a>
-                <a href="https://www.instagram.com/grimlyagrig" target="_blank">Instagram</a>
-                
+                <a href="https://www.instagram.com/grimlyagrig" target="_blank" rel="noopener">Instagram</a>
             </nav>
             <div class="hamburger-menu">
-                <div class="hamburger-icon">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-                <div class="close-icon" id="close-icon" style="display: none;">
-                    &#10005; <!-- Символ крестика -->
-                </div>
+                <div class="hamburger-icon"><span></span><span></span><span></span></div>
+                <div class="close-icon" id="close-icon" style="display: none;">&#10005;</div>
             </div>
         </div>
     </header>
-    
+
     <div class="mobile-menu">
         <div class="mobile-menu-content">
             <a href="/Portfolio">Portfolio</a>
+            {% if has_services %}<a href="/services">Services</a>{% endif %}
             <a href="/contacts#about-me">About</a>
             <a href="/contacts#contact">Contact</a>
-            <a href="https://www.instagram.com/grimlyagrig" target="_blank">Instagram</a>
-        </div>
-        </div>
-        </div>
-    </header>
-    <div class="slideshow-container">
-        <div class="mySlides fade">
-            <img src="{{ url_for('static', filename='images/main/image1.jpg') }}" class="full-screen">
-        </div>
-        <div class="mySlides fade">
-            <img src="{{ url_for('static', filename='images/main/image2.jpg') }}" class="full-screen">
-        </div>
-        <div class="mySlides fade">
-            <img src="{{ url_for('static', filename='images/main/image3.jpg') }}" class="full-screen">
+            <a href="https://www.instagram.com/grimlyagrig" target="_blank" rel="noopener">Instagram</a>
         </div>
     </div>
-    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+    <div class="slideshow-container">
+        {% for key in slides %}
+        <div class="mySlides fade"{% if loop.first %} style="opacity:1"{% endif %}>
+            {{ picture(key, 'max(100vw, 150vh)', cls='full-screen', loading='eager', priority=loop.first,
+                       alt='Grimlya photography', defer=not loop.first) }}
+        </div>
+        {% endfor %}
+    </div>
+    <script src="{{ asset('js/script.js') }}" defer></script>
 </body>
 </html>

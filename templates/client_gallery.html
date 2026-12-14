@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>{{ title }} — Grimlya Photography</title>
+    <link rel="stylesheet" href="{{ asset('css/styles_gallery.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/styles_services.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">GRIMLYA</a>
+            <h1 id="header-title">{{ title }}</h1>
+            {% if photos %}<a class="book-link" href="{{ url_for('client_download_all', slug=slug) }}">Download all ({{ photos|length }})</a>{% endif %}
+        </nav>
+    </header>
+
+    {% if not photos %}<p class="empty">Photos will appear here soon.</p>{% endif %}
+    <div class="masonry">
+        {% for name in photos %}
+        <figure class="masonry-item client-item{% if loop.index > 4 %} fade-in-viewport{% endif %}">
+            <img class="clickable-image" src="{{ url_for('client_photo', slug=slug, width=800, name=name) }}"
+                 data-full="{{ url_for('client_photo', slug=slug, width=2400, name=name) }}"
+                 loading="{{ 'eager' if loop.index <= 4 else 'lazy' }}" decoding="async" alt="{{ title }} {{ loop.index }}">
+            <a class="download" href="{{ url_for('client_download', slug=slug, name=name) }}" title="Download original">⬇</a>
+        </figure>
+        {% endfor %}
+    </div>
+
+    <div id="overlay" aria-hidden="true">
+        <img id="large-image" src="" alt="">
+        <button class="arrow left-arrow" aria-label="Previous">&lt;</button>
+        <button class="arrow right-arrow" aria-label="Next">&gt;</button>
+        <span class="close-button" aria-label="Close">&times;</span>
+    </div>
+    <script src="{{ asset('js/script-gallery.js') }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{# Одно фото: WebP + JPEG нужной ширины. defer=True — адреса ставятся скриптом позже (слайды 2, 3…). #}
+{% macro picture(key, sizes, cls='', loading='lazy', priority=False, alt='', defer=False) -%}
+{%- set p = photo(key) -%}
+{%- set a = 'data-' if defer else '' -%}
+<picture>
+  {%- if p.webp %}<source type="image/webp" {{ a }}srcset="{{ p.webp }}" sizes="{{ sizes }}">{% endif %}
+  <img {{ a }}src="{{ p.src }}" {{ a }}srcset="{{ p.jpg }}" sizes="{{ sizes }}" width="{{ p.w }}" height="{{ p.h }}"
+       {% if not defer %}loading="{{ loading }}"{% endif %} decoding="async"{% if priority %} fetchpriority="high"{% endif %}
+       class="{{ cls }}" alt="{{ alt }}" data-full="{{ p.full }}">
+</picture>
+{%- endmacro %}

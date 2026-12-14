@@ -173,12 +173,30 @@ ul li strong {
   background-color: #555;
 }
 
-.parallax1 {
- 
-  background-image: url("../images/contact/photo/1.jpg");
+/* фоны .parallax1/.parallax2 задаются в contact.html — там пережатые WebP/JPEG */
+
+
+
+.form-note {
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+.form-note.ok { background: rgba(230, 246, 234, 0.95); color: #14532d; }
+.form-note.err { background: rgba(253, 232, 232, 0.95); color: #7f1d1d; }
+
+.contact-form select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
 }
 
-.parallax2 {
-  background-image: url("../images/contact/photo/2.jpg");
-}
+/* ловушка для спам-ботов — людям не видна */
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
+.reviews blockquote { margin: 0 0 16px; padding: 16px 20px; background: #f5f5f5; border-radius: 12px; }
+.reviews blockquote p { margin: 0 0 6px; line-height: 1.5; }
+.reviews cite { color: #666; font-style: normal; }

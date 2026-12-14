@@ -43,8 +43,7 @@ nav h1 {
 }
 
 .masonry {
-    
-    width: 1780px;
+    width: min(1780px, calc(100% - 40px));
     margin: 20px auto;
     margin-top: 80px;
     columns: 2;
@@ -54,16 +53,17 @@ nav h1 {
 
 
 
-.masonry.masonry-item {
+.masonry .masonry-item {
     width: 100%;
-   
-    margin-bottom: 10px;
+    margin-bottom: 20px;
     break-inside: avoid;
     
     
 }
 
 .masonry .masonry-item img {
+    display: block;
+    width: 100%;
     max-width: 100%;
     height: auto;
     border-radius: 15px;
@@ -155,14 +155,25 @@ nav h1 {
     color: rgba(255, 255, 255, 0.7);
 }
 
-@media (max-width: 768px) {
-    .grid-sizer, .gutter-sizer, .masonry-item {
-        width: 48%;
-    }
+#overlay.open {
+    display: flex;
 }
 
-@media (max-width: 480px) {
-    .grid-sizer, .gutter-sizer, .masonry-item {
-        width: 100%;
-    }
+#large-image {
+    transition: opacity 0.15s;
+}
+
+.book-link {
+    color: #fff;
+    text-decoration: none;
+    border: 1px solid #fff;
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.book-link:hover {
+    background: #fff;
+    color: #000;
 }

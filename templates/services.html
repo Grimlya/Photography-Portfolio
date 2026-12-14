@@ -1,0 +1,45 @@
+{% from "_picture.html" import picture with context %}
+{% from "_meta.html" import meta with context %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services — Grimlya Photography</title>
+{{ meta("Services — Grimlya Photography", "Automotive, event and real estate photo sessions by Grimlya. Request a quote.") }}
+    <link rel="stylesheet" href="{{ asset('css/styles_services.css') }}">
+</head>
+<body>
+    <header class="top">
+        <a href="/" class="logo">GRIMLYA</a>
+        <h1>Services</h1>
+        <a href="/contacts#contact" class="book-link">Contact</a>
+    </header>
+
+    <main class="services">
+        {% for s in services %}
+        <article class="service">
+            {% if s.image %}<a href="/{{ s.id }}" class="service-photo">{{ picture(s.image, '(min-width: 1000px) 33vw, 100vw', loading='eager' if loop.first else 'lazy', alt=s.title ~ ' photography') }}</a>{% endif %}
+            <div class="service-body">
+                <h2>{{ s.title }}</h2>
+                <p>{{ s.text }}</p>
+                {% if s.price %}<p class="price">{{ s.price }}</p>{% endif %}
+                <div class="service-actions">
+                    <a class="btn" href="/contacts?package={{ s.title|urlencode }}#contact">{{ 'Book' if s.price else 'Request a quote' }}</a>
+                    <a class="btn ghost" href="/{{ s.id }}">See photos</a>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </main>
+
+    {% if reviews %}
+    <section class="reviews">
+        <h2>What Clients Say</h2>
+        {% for r in reviews %}
+        <blockquote><p>“{{ r.text }}”</p><cite>— {{ r.name }}{% if r.role %}, {{ r.role }}{% endif %}</cite></blockquote>
+        {% endfor %}
+    </section>
+    {% endif %}
+</body>
+</html>

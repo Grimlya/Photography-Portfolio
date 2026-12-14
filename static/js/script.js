@@ -1,15 +1,31 @@
+// Слайдшоу: первый слайд уже виден и грузится сразу, остальные — после загрузки страницы.
 let slideIndex = 0;
-showSlides();
+const slides = document.getElementsByClassName("mySlides");
+
+function loadSlide(slide) {
+    slide.querySelectorAll('[data-srcset]').forEach((el) => {
+        el.srcset = el.dataset.srcset;
+        el.removeAttribute('data-srcset');
+    });
+    slide.querySelectorAll('img[data-src]').forEach((img) => {
+        img.src = img.dataset.src;
+        img.removeAttribute('data-src');
+    });
+}
 
 function showSlides() {
-    let slides = document.getElementsByClassName("mySlides");
-    for (let i = 0; i < slides.length; i++) {
-        slides[i].style.opacity = "0";
-    }
+    if (!slides.length) return;
+    for (let i = 0; i < slides.length; i++) slides[i].style.opacity = "0";
+    slideIndex = slideIndex % slides.length;
+    slides[slideIndex].style.opacity = "1";
+    loadSlide(slides[(slideIndex + 1) % slides.length]);   // следующий слайд — заранее
     slideIndex++;
-    if (slideIndex > slides.length) { slideIndex = 1 }
-    slides[slideIndex - 1].style.opacity = "1";
-    setTimeout(showSlides, 5500); // Change image every 4 seconds
+}
+
+if (slides.length) {
+    slideIndex = 1;                                    // первый слайд уже показан сервером
+    window.addEventListener('load', () => loadSlide(slides[1 % slides.length]));
+    setInterval(showSlides, 5500);
 }
 
 document.addEventListener('DOMContentLoaded', (event) => {

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>{{ title }} — Grimlya Photography</title>
+    <link rel="stylesheet" href="{{ asset('css/styles_services.css') }}">
+</head>
+<body class="center">
+    <form class="login" method="post">
+        <a href="/" class="logo dark">GRIMLYA</a>
+        <h1>{{ title }}</h1>
+        <p>This gallery is private. Enter the password you received.</p>
+        {% if error %}<p class="form-note err">Wrong password, please try again.</p>{% endif %}
+        <input type="password" name="password" placeholder="Password" autocomplete="current-password" required autofocus>
+        <button class="btn" type="submit">Open gallery</button>
+    </form>
+</body>
+</html>

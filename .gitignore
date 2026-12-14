@@ -180,3 +180,13 @@ cython_debug/
 .cursorignore
 .cursorindexingignore
 /.idea
+
+# старые файлы и пережатые фото
+_old/
+static/images/
+
+# секреты и закрытые клиентские галереи
+.env
+clients/
+
+_deploy/

@@ -1,10 +1,13 @@
+{% from "_picture.html" import picture with context %}
+{% from "_meta.html" import meta with context %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gallery Page</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles_portfolio.css') }}">
+    <title>Portfolio — Grimlya Photography</title>
+{{ meta("Portfolio — Grimlya Photography", "Grimlya photography portfolio: real estate, events and automotive.") }}
+    <link rel="stylesheet" href="{{ asset('css/styles_portfolio.css') }}">
 </head>
 <body>
    
@@ -18,16 +21,16 @@
             <div class="asset listing_image asset-loaded">
                 <a class="item-link" href="/realstate">
                     <div class="image-wrap">
-                        <img src="{{ url_for('static', filename='images/portfolio/image_realstate.jpg') }}" alt="Realstate Image">
+                        {{ picture('images/portfolio/image_realstate.jpg', 'min(1200px, calc(100vw - 40px))', loading='eager', priority=True, alt='Real Estate photography') }}
                         <div class="overlay"></div>
-                        <div class="overlay-text">Realstate</div>
+                        <div class="overlay-text">Real Estate</div>
                     </div>
                 </a>
             </div>
             <div class="asset listing_image asset-loaded">
                 <a class="item-link" href="/events">
                     <div class="image-wrap">
-                        <img src="{{ url_for('static', filename='images/portfolio/image_events.jpg') }}" alt="Events">
+                        {{ picture('images/portfolio/image_events.jpg', 'min(1200px, calc(100vw - 40px))', loading='lazy', priority=False, alt='Events photography') }}
                         <div class="overlay"></div>
                         <div class="overlay-text">Events</div>
                     </div>
@@ -36,7 +39,7 @@
             <div class="asset listing_image asset-loaded">
                 <a class="item-link" href="/automotive">
                     <div class="image-wrap">
-                        <img src="{{ url_for('static', filename='images/portfolio/image_automotive.jpg') }}" alt="Automotive">
+                        {{ picture('images/portfolio/image_automotive.jpg', 'min(1200px, calc(100vw - 40px))', loading='lazy', priority=False, alt='Automotive photography') }}
                         <div class="overlay"></div>
                         <div class="overlay-text">Automotive</div>
                     </div>
@@ -48,6 +51,6 @@
     
         <!-- Back to top button -->
         
-        <script src="{{ url_for('static', filename='js/script_portfolio.js') }}"></script>
+        <script src="{{ asset('js/script_portfolio.js') }}" defer></script>
 </body>
 </html>

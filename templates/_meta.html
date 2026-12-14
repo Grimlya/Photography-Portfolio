@@ -1,0 +1,15 @@
+{# Общие теги: превью ссылки (Open Graph / Twitter), иконка темы, аналитика Cloudflare #}
+{% macro meta(title, description) -%}
+    <meta name="description" content="{{ description }}">
+    <link rel="canonical" href="{{ page_url }}">
+    <meta name="theme-color" content="#7d0c0c">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Grimlya Photography">
+    <meta property="og:title" content="{{ title }}">
+    <meta property="og:description" content="{{ description }}">
+    <meta property="og:url" content="{{ page_url }}">
+    {% if og_image %}<meta property="og:image" content="{{ og_image }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{{ og_image }}">{% endif %}
+    {% if cf_analytics %}<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ cf_analytics }}"}'></script>{% endif %}
+{%- endmacro %}

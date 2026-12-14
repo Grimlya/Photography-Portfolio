@@ -1,10 +1,13 @@
+{% from "_picture.html" import picture with context %}
+{% from "_meta.html" import meta with context %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grimlya Photography</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles_contact.css') }}">
+    <title>About &amp; Contact — Grimlya Photography</title>
+{{ meta("About & Contact — Grimlya Photography", "About Grimlya and how to book a photo session.") }}
+    <link rel="stylesheet" href="{{ asset('css/styles_contact.css') }}">
 </head>
 <body>
     <header>
@@ -14,7 +17,7 @@
         </nav>
     </header>
 
-    <div class="parallax parallax1" id="about-me">
+    <div class="parallax parallax1" id="about-me"{% set b = photo("images/contact/photo/1.jpg") %} style="background-image: url('{{ b.src }}');{% if b.webp %} background-image: image-set(url('{{ b.full|replace('_2400.webp', '_1600.webp') }}') type('image/webp'), url('{{ b.full|replace('_2400.webp', '_1600.jpg') }}') type('image/jpeg'));{% endif %}">
         <div class="mask"></div>
         <div class="parallax-content">
             <h1>About Me</h1>
@@ -49,25 +52,50 @@
         </ul>
     </section>
 
-    <div class="parallax parallax2" id="contact">
+    {% if reviews %}
+    <section class="content reviews">
+        <h2>What Clients Say:</h2>
+        {% for r in reviews %}
+        <blockquote><p>“{{ r.text }}”</p><cite>— {{ r.name }}{% if r.role %}, {{ r.role }}{% endif %}</cite></blockquote>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    <div class="parallax parallax2" id="contact"{% set b = photo("images/contact/photo/2.jpg") %} style="background-image: url('{{ b.src }}');{% if b.webp %} background-image: image-set(url('{{ b.full|replace('_2400.webp', '_1600.webp') }}') type('image/webp'), url('{{ b.full|replace('_2400.webp', '_1600.jpg') }}') type('image/jpeg'));{% endif %}">
         <div class="mask"></div>
         <div class="parallax-content">
             <h1>Contact</h1>
-            <form class="contact-form" action="/" method="post">
+            {% if status == "sent" %}<p class="form-note ok">Thanks! Your message has been sent — I'll get back to you soon.</p>
+            {% elif status == "invalid" %}<p class="form-note err">Please fill in your name, a valid email and a message.</p>
+            {% elif status == "limit" %}<p class="form-note err">Too many messages from your connection — please try again later or write on Instagram.</p>
+            {% elif status == "error" %}<p class="form-note err">Sorry, the message could not be sent. Please write on Instagram.</p>{% endif %}
+            <form class="contact-form" action="/contacts#contact" method="post">
                 <label for="name">Name:</label>
-                <input type="text" id="name" name="name" required>
-                
+                <input type="text" id="name" name="name" value="{{ form.name }}" maxlength="200" required>
+
                 <label for="email">Email:</label>
-                <input type="email" id="email" name="email" required>
-                
+                <input type="email" id="email" name="email" value="{{ form.email }}" maxlength="200" required>
+
+                {% if has_services %}
+                <label for="package">Service:</label>
+                <select id="package" name="package">
+                    <option value="">— not sure yet —</option>
+                    {% for s in services %}
+                    <option value="{{ s.title }}"{% if form.package == s.title %} selected{% endif %}>{{ s.title }}</option>
+                    {% endfor %}
+                </select>
+                {% endif %}
+
                 <label for="message">Message:</label>
-                <textarea id="message" name="message" rows="5" required></textarea>
-                
+                <textarea id="message" name="message" rows="5" maxlength="4000" required>{{ form.message }}</textarea>
+
+                <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
                 <button type="submit">Send</button>
             </form>
         </div>
     </div>
 
-    <script src="{{ url_for('static', filename='js/script-contact.js') }}"></script>
+    <script src="{{ asset('js/script-contact.js') }}" defer></script>
 </body>
 </html>
