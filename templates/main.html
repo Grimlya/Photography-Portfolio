@@ -5,8 +5,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grimlya Photography — automotive, events &amp; real estate</title>
-{{ meta("Grimlya Photography — automotive, events & real estate", "Automotive, event and real estate photography by Grimlya. Portfolio and booking.") }}
+    <title>Salt Lake City Photographer — Automotive, Events &amp; Real Estate | Grimlya</title>
+{{ meta("Salt Lake City Photographer — Automotive, Events & Real Estate | Grimlya", "Grimlya is a photographer in Salt Lake City, Utah — car, event and real estate photography. See the portfolio and book a shoot.") }}
     {% if slides %}{% set first = photo(slides[0]) %}
     <link rel="preload" as="image" {% if first.webp %}type="image/webp" imagesrcset="{{ first.webp }}"{% else %}imagesrcset="{{ first.jpg }}"{% endif %} imagesizes="max(100vw, 150vh)" fetchpriority="high">
     {% endif %}
@@ -47,11 +47,16 @@
         </div>
     </div>
 
+    <div class="hero-text">
+        <h1>Salt Lake City Photographer</h1>
+        <p>Automotive · Events · Real Estate — Utah</p>
+    </div>
+
     <div class="slideshow-container">
         {% for key in slides %}
         <div class="mySlides fade"{% if loop.first %} style="opacity:1"{% endif %}>
             {{ picture(key, 'max(100vw, 150vh)', cls='full-screen', loading='eager', priority=loop.first,
-                       alt='Grimlya photography', defer=not loop.first) }}
+                       alt='Photography by Grimlya, Salt Lake City, Utah', defer=not loop.first) }}
         </div>
         {% endfor %}
     </div>

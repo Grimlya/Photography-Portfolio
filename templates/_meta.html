@@ -11,5 +11,26 @@
     {% if og_image %}<meta property="og:image" content="{{ og_image }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="{{ og_image }}">{% endif %}
+    <meta name="geo.region" content="US-UT">
+    <meta name="geo.placename" content="Salt Lake City">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "@id": "{{ site_url }}/#business",
+      "name": "Grimlya Photography",
+      "alternateName": "Grimlya",
+      "description": "Salt Lake City, Utah photographer — automotive, event and real estate photography.",
+      "url": "{{ site_url }}/",
+      {% if og_image %}"image": "{{ og_image }}",{% endif %}
+      "address": {"@type": "PostalAddress", "addressLocality": "Salt Lake City", "addressRegion": "UT", "addressCountry": "US"},
+      "areaServed": [
+        {"@type": "City", "name": "Salt Lake City"},
+        {"@type": "State", "name": "Utah"}
+      ],
+      "knowsAbout": ["Automotive photography", "Car photography", "Event photography", "Real estate photography"],
+      "sameAs": ["https://www.instagram.com/grimlyagrig"]
+    }
+    </script>
     {% if cf_analytics %}<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ cf_analytics }}"}'></script>{% endif %}
 {%- endmacro %}

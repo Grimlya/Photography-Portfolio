@@ -177,3 +177,14 @@ nav h1 {
     background: #fff;
     color: #000;
 }
+
+
+.gallery-about {
+    width: min(900px, calc(100% - 40px));
+    margin: 40px auto 30px;
+    text-align: center;
+    color: #333;
+    line-height: 1.5;
+}
+.gallery-about h2 { font-size: 22px; margin-bottom: 8px; }
+.gallery-about a { color: rgb(125, 12, 12); }

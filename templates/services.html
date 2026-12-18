@@ -5,8 +5,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Services — Grimlya Photography</title>
-{{ meta("Services — Grimlya Photography", "Automotive, event and real estate photo sessions by Grimlya. Request a quote.") }}
+    <title>Photography Services in Salt Lake City, Utah | Grimlya</title>
+{{ meta("Photography Services in Salt Lake City, Utah | Grimlya", "Book a car, event or real estate photo shoot in Salt Lake City and across Utah. Request a quote from Grimlya.") }}
     <link rel="stylesheet" href="{{ asset('css/styles_services.css') }}">
 </head>
 <body>
@@ -19,7 +19,7 @@
     <main class="services">
         {% for s in services %}
         <article class="service">
-            {% if s.image %}<a href="/{{ s.id }}" class="service-photo">{{ picture(s.image, '(min-width: 1000px) 33vw, 100vw', loading='eager' if loop.first else 'lazy', alt=s.title ~ ' photography') }}</a>{% endif %}
+            {% if s.image %}<a href="/{{ s.id }}" class="service-photo">{{ picture(s.image, '(min-width: 1000px) 33vw, 100vw', loading='eager' if loop.first else 'lazy', alt=s.title ~ ' photography in Salt Lake City') }}</a>{% endif %}
             <div class="service-body">
                 <h2>{{ s.title }}</h2>
                 <p>{{ s.text }}</p>

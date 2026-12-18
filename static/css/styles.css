@@ -186,3 +186,16 @@ body, html {
         display: flex;
     }
 }
+
+/* подпись на главной: заголовок для людей и поисковиков */
+.hero-text {
+    position: fixed;
+    left: 5%;
+    bottom: 6%;
+    z-index: 900;
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+    pointer-events: none;
+}
+.hero-text h1 { margin: 0; font-size: clamp(24px, 4vw, 48px); font-weight: bold; letter-spacing: 0.5px; }
+.hero-text p { margin: 6px 0 0; font-size: clamp(14px, 1.6vw, 20px); opacity: 0.9; }

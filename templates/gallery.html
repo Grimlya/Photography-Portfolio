@@ -5,8 +5,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ title }} photography — Grimlya</title>
-{{ meta(title ~ " photography — Grimlya", title ~ " photography portfolio by Grimlya.") }}
+    <title>{{ title }} Photographer in Salt Lake City, Utah | Grimlya</title>
+{{ meta(title ~ " Photographer in Salt Lake City, Utah | Grimlya", title ~ " photography in Salt Lake City and across Utah by Grimlya. See the portfolio and book a shoot.") }}
     <link rel="stylesheet" href="{{ asset('css/styles_gallery.css') }}">
 </head>
 <body>
@@ -23,10 +23,16 @@
         <figure class="masonry-item{% if loop.index > 4 %} fade-in-viewport{% endif %}">
             {{ picture(key, '(min-width: 1840px) 880px, calc(50vw - 40px)', cls='clickable-image',
                        loading='eager' if loop.index <= 4 else 'lazy', priority=loop.index <= 2,
-                       alt=title ~ ' photo ' ~ loop.index) }}
+                       alt=title ~ ' photography in Salt Lake City, Utah by Grimlya — photo ' ~ loop.index) }}
         </figure>
         {% endfor %}
     </div>
+
+    <section class="gallery-about">
+        <h2>{{ title }} photography in Salt Lake City</h2>
+        <p>{{ title }} photos by Grimlya — shot in Salt Lake City and around Utah.
+           <a href="/contacts{% if has_services %}?package={{ title|urlencode }}{% endif %}#contact">Book a shoot</a>.</p>
+    </section>
 
     <div id="overlay" aria-hidden="true">
         <img id="large-image" src="" alt="">
